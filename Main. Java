@@ -1,0 +1,36 @@
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        MoviePublisher publisher = new MoviePublisher();
+
+        // Create users
+        User user1 = new User("Ahmad");
+        User user2 = new User("Sara");
+        User user3 = new User("Omar");
+
+        // Set favorite genres
+        user1.addFavoriteGenre("Horror");
+        user1.addFavoriteGenre("Thriller");
+
+        user2.addFavoriteGenre("Comedy");
+
+        user3.addFavoriteGenre("Horror");
+        user3.addFavoriteGenre("Comedy");
+
+        // Register users
+        publisher.addObserver(user1);
+        publisher.addObserver(user2);
+        publisher.addObserver(user3);
+
+        // Upload movies
+        Movie movie1 = new Movie("The Conjuring", "Horror");
+        Movie movie2 = new Movie("Funny Movie", "Comedy");
+        Movie movie3 = new Movie("Scream", "Thriller");
+
+        publisher.uploadMovie(movie1);
+        publisher.uploadMovie(movie2);
+        publisher.uploadMovie(movie3);
+    }
+}
