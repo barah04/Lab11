@@ -1,0 +1,33 @@
+
+import java.util.Set;
+import java.util.HashSet;
+
+public class User implements Observer {
+
+    private String name;
+    private Set<String> favoriteGenres;
+
+    public User(String name) {
+        this.name = name;
+        this.favoriteGenres = new HashSet<>();
+    }
+
+    public void addFavoriteGenre(String genre) {
+        favoriteGenres.add(genre);
+    }
+
+    public void removeFavoriteGenre(String genre) {
+        favoriteGenres.remove(genre);
+    }
+
+    public Set<String> getFavoriteGenres() {
+        return favoriteGenres;
+    }
+
+    @Override
+    public void update(Movie movie) {
+        System.out.println("Hello " + name +
+            "! New movie: " + movie.getName() +
+            " | Genre: " + movie.getGenre());
+    }
+}
